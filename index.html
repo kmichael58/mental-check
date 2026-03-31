@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mental Health Buddy</title>
+    <meta
+      name="description"
+      content="A simple, private mental health check-in and calming routine. No data is saved."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true"></div>
+          <div class="brand__text">
+            <h1>Mental Health Buddy</h1>
+            <p>Quick check-in + a tiny routine (no sign-up, no saving).</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="checkin-title">
+        <h2 id="checkin-title">Quick Check-In</h2>
+        <p class="muted">
+          Pick the options that match how you feel right now. After you refresh the page,
+          everything resets.
+        </p>
+
+        <form id="checkin-form" class="grid" autocomplete="off">
+          <div class="field">
+            <label class="label">1) Anxiety / stress right now</label>
+            <div class="choices" role="radiogroup" aria-label="Anxiety intensity">
+              <button type="button" class="choice" data-q="anxiety" data-v="0">0 (none)</button>
+              <button type="button" class="choice" data-q="anxiety" data-v="1">1 (mild)</button>
+              <button type="button" class="choice" data-q="anxiety" data-v="2">2 (moderate)</button>
+              <button type="button" class="choice" data-q="anxiety" data-v="3">3 (severe)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">2) Panic-type spikes (last week)</label>
+            <div class="choices" role="radiogroup" aria-label="Panic frequency">
+              <button type="button" class="choice" data-q="panic" data-v="0">0 (none)</button>
+              <button type="button" class="choice" data-q="panic" data-v="1">1-2 times</button>
+              <button type="button" class="choice" data-q="panic" data-v="2">3-5 times</button>
+              <button type="button" class="choice" data-q="panic" data-v="3">6+ times</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">3) Mood lately</label>
+            <div class="choices" role="radiogroup" aria-label="Mood level">
+              <button type="button" class="choice" data-q="mood" data-v="0">0 (not really)</button>
+              <button type="button" class="choice" data-q="mood" data-v="1">1 (a bit down)</button>
+              <button type="button" class="choice" data-q="mood" data-v="2">2 (down most days)</button>
+              <button type="button" class="choice" data-q="mood" data-v="3">3 (very low)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">4) Energy / sleep today</label>
+            <div class="choices" role="radiogroup" aria-label="Energy and sleep">
+              <button type="button" class="choice" data-q="energy" data-v="1">Low energy + poor sleep</button>
+              <button type="button" class="choice" data-q="energy" data-v="2">Poor sleep only</button>
+              <button type="button" class="choice" data-q="energy" data-v="3">Low energy only</button>
+              <button type="button" class="choice" data-q="energy" data-v="4">Neither, mostly okay</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">5) Safety right now</label>
+            <div class="choices" role="radiogroup" aria-label="Safety check">
+              <button type="button" class="choice" data-q="safety" data-v="0">No</button>
+              <button type="button" class="choice" data-q="safety" data-v="1">Not sure / intrusive thoughts</button>
+              <button type="button" class="choice" data-q="safety" data-v="2">Yes, I feel at risk</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">5a) Region & country (for crisis-line link)</label>
+            <p class="muted" style="margin:0 0 10px;font-size:12px">
+              Used only to generate a crisis-line link. No data is saved (refresh resets everything).
+            </p>
+
+            <label class="label" style="font-weight:650;margin-top:10px">Region</label>
+            <select id="region-select" class="select" aria-label="Region select">
+              <option value="">Select a region</option>
+              <option value="na">North America</option>
+              <option value="eu">Europe</option>
+              <option value="oce">Oceania</option>
+              <option value="asia">Asia</option>
+              <option value="af">Africa</option>
+              <option value="other">Other</option>
+            </select>
+
+            <label class="label" style="font-weight:650;margin-top:10px">Country</label>
+            <select id="country-select" class="select" disabled aria-label="Country select">
+              <option value="">Select a country</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label">6) What feels doable in 10 minutes?</label>
+            <div class="choices" role="radiogroup" aria-label="Next step preference">
+              <button type="button" class="choice" data-q="next" data-v="1">Breathing / relaxation</button>
+              <button type="button" class="choice" data-q="next" data-v="2">Grounding / body calm-down</button>
+              <button type="button" class="choice" data-q="next" data-v="3">Positive prompt / tiny action</button>
+              <button type="button" class="choice" data-q="next" data-v="4">Talk-it-out style prompts</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">7) Body symptoms most noticeable right now</label>
+            <div class="choices" role="radiogroup" aria-label="Body symptoms">
+              <button type="button" class="choice" data-q="body" data-v="1">a) racing heart / chest tight</button>
+              <button type="button" class="choice" data-q="body" data-v="2">b) shaky / trembling</button>
+              <button type="button" class="choice" data-q="body" data-v="3">c) stomach nausea / gut drop</button>
+              <button type="button" class="choice" data-q="body" data-v="4">d) headache / tense muscles</button>
+              <button type="button" class="choice" data-q="body" data-v="5">e) mostly mental thoughts only</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">8) Breathing feels</label>
+            <div class="choices" role="radiogroup" aria-label="Breathing feels">
+              <button type="button" class="choice" data-q="breathfeel" data-v="1">a) shallow</button>
+              <button type="button" class="choice" data-q="breathfeel" data-v="2">b) fast</button>
+              <button type="button" class="choice" data-q="breathfeel" data-v="3">c) stuck / can’t get deep breath</button>
+              <button type="button" class="choice" data-q="breathfeel" data-v="4">d) normal-ish</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">9) Main loop (pick one)</label>
+            <div class="choices" role="radiogroup" aria-label="Main loop">
+              <button type="button" class="choice" data-q="loop" data-v="1">a) “What if something bad happens?”</button>
+              <button type="button" class="choice" data-q="loop" data-v="2">b) self-criticism / guilt</button>
+              <button type="button" class="choice" data-q="loop" data-v="3">c) hopeless / “what’s the point?”</button>
+              <button type="button" class="choice" data-q="loop" data-v="4">d) overwhelmed / too many thoughts</button>
+              <button type="button" class="choice" data-q="loop" data-v="5">e) other / not sure</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">10) Right now, you’re more…</label>
+            <div class="choices" role="radiogroup" aria-label="Anxious vs sad vs both">
+              <button type="button" class="choice" data-q="moodmix" data-v="1">a) anxious</button>
+              <button type="button" class="choice" data-q="moodmix" data-v="2">b) sad/depressed</button>
+              <button type="button" class="choice" data-q="moodmix" data-v="3">c) both</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">11) What can you do in the next 2 minutes? (pick up to 2)</label>
+            <div
+              class="choices"
+              role="group"
+              aria-label="Doable in 2 minutes (select up to 2)"
+              data-multi="true"
+            >
+              <button type="button" class="choice" data-q="doable" data-v="1">a) sit/stand + gentle stretch</button>
+              <button type="button" class="choice" data-q="doable" data-v="2">b) sip water / small drink</button>
+              <button type="button" class="choice" data-q="doable" data-v="3">c) change lighting (dim / open window)</button>
+              <button type="button" class="choice" data-q="doable" data-v="4">d) quick shower / face splash</button>
+              <button type="button" class="choice" data-q="doable" data-v="5">e) quiet room + music</button>
+              <button type="button" class="choice" data-q="doable" data-v="6">f) write 1 sentence (“I feel…”)</button>
+            </div>
+            <p class="muted" style="margin:10px 0 0;font-size:12px">Tip: choose 1-2 things. If 2 feels like too much, pick 1.</p>
+          </div>
+
+          <div class="field">
+            <label class="label">12) Biggest barrier</label>
+            <div class="choices" role="radiogroup" aria-label="Biggest barrier">
+              <button type="button" class="choice" data-q="barrier" data-v="1">a) low energy</button>
+              <button type="button" class="choice" data-q="barrier" data-v="2">b) can’t focus</button>
+              <button type="button" class="choice" data-q="barrier" data-v="3">c) can’t be alone</button>
+              <button type="button" class="choice" data-q="barrier" data-v="4">d) restless</button>
+              <button type="button" class="choice" data-q="barrier" data-v="5">e) nothing special</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">13) How fun / guided should it be?</label>
+            <div class="choices" role="radiogroup" aria-label="Fun mode">
+              <button type="button" class="choice" data-q="fun" data-v="1">a) super simple</button>
+              <button type="button" class="choice" data-q="fun" data-v="2">b) a little game-like</button>
+              <button type="button" class="choice" data-q="fun" data-v="3">c) more guided + playful</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">14) After the 10-minute routine, you prefer…</label>
+            <div class="choices" role="radiogroup" aria-label="After preference">
+              <button type="button" class="choice" data-q="after" data-v="1">a) calm down more</button>
+              <button type="button" class="choice" data-q="after" data-v="2">b) feel at least a little better</button>
+              <button type="button" class="choice" data-q="after" data-v="3">c) do one tiny task</button>
+              <button type="button" class="choice" data-q="after" data-v="4">d) just reduce the intensity</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary">Build my routine</button>
+            <button type="button" id="reset-btn" class="ghost">Reset</button>
+          </div>
+
+          <p id="form-error" class="error" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="plan" class="card plan hidden" aria-live="polite">
+        <div class="plan__top">
+          <h2>Your 10-minute routine</h2>
+          <p class="muted" id="plan-subtitle"></p>
+        </div>
+
+        <div id="safety-block" class="callout hidden" role="alert" aria-live="assertive"></div>
+
+        <div class="plan__grid">
+          <div class="module">
+            <h3>Breathing Buddy</h3>
+            <p class="muted" id="breath-instructions"></p>
+
+            <div class="breath">
+              <div class="breath__orb-wrap" aria-hidden="true">
+                <div id="orb" class="breath__orb"></div>
+              </div>
+              <div class="breath__phase">
+                <div class="phase-label">Now:</div>
+                <div id="phase-text" class="phase-text">Press start</div>
+              </div>
+              <div class="timer">
+                <div class="timer__row">
+                  <div class="timer__label">Time</div>
+                  <div id="elapsed" class="timer__value">0:00</div>
+                </div>
+                <div class="timer__bar" aria-hidden="true">
+                  <div id="progress" class="timer__progress"></div>
+                </div>
+              </div>
+
+              <div class="breath__controls">
+                <button type="button" id="start-btn" class="primary">Start</button>
+                <button type="button" id="pause-btn" class="ghost" disabled>Pause</button>
+                <button type="button" id="reset-breath-btn" class="ghost" disabled>Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="module">
+            <h3>Tiny actions</h3>
+            <p class="muted" id="tiny-actions-intro"></p>
+            <ul id="tiny-actions" class="list"></ul>
+
+            <div class="divider"></div>
+
+            <h3 class="no-top-margin">Bonus grounding (30 seconds)</h3>
+            <p class="muted">
+              If panic spikes again, do this quick version: name <strong>5</strong> things you see,
+              <strong>4</strong> you can feel, <strong>3</strong> you can hear, <strong>2</strong> you can smell,
+              <strong>1</strong> you can taste.
+            </p>
+          </div>
+
+          <div class="module">
+            <h3>Extra Routine Card</h3>
+            <p class="muted" id="extra-subtitle"></p>
+
+            <div class="divider"></div>
+
+            <h3 class="no-top-margin">Hopeless thoughts helper</h3>
+            <p class="muted" id="extra-loop-text"></p>
+
+            <div class="divider"></div>
+
+            <h3 class="no-top-margin">2-minute mini-step</h3>
+            <ul id="extra-mini-steps" class="list"></ul>
+
+            <div class="divider"></div>
+
+            <h3 class="no-top-margin">Fun goal</h3>
+            <p class="muted" id="extra-fun-goal"></p>
+
+            <h3 class="no-top-margin">After this</h3>
+            <p class="muted" id="extra-after-text"></p>
+          </div>
+        </div>
+
+        <div class="footer-callout">
+          <p class="muted">
+            This app is for support tools, not a diagnosis. If you’re in immediate danger, contact local
+            emergency services.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
